@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+   <head>
+      <!-- basic -->
+      <meta charset="utf-8">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge">
+      <!-- mobile metas -->
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta name="viewport" content="initial-scale=1, maximum-scale=1">
+      <!-- site metas -->
+      <title>Bookings record</title>
+      <meta name="keywords" content="">
+      <meta name="description" content="">
+      <meta name="Yves Byiringiro" content="">
+      <link rel="icon" href="../assets/images/tablogo.png" type="image/png"/>
+      <!-- bootstrap css -->
+      <link rel="stylesheet" href="../css/bootstrap.min.css">
+      <!-- style css -->
+      <link rel="stylesheet" href="../css/style.css">
+      <link rel="stylesheet" href="../css/reserve.css">
+      <!-- Responsive-->
+      <link rel="stylesheet" href="../css/responsive.css">
+      <!-- fevicon -->
+      <link rel="icon" href="../assets/images/fevicon.png" type="image/gif" />
+      <!-- Scrollbar Custom CSS -->
+      <link rel="stylesheet" href="../css/jquery.mCustomScrollbar.min.css">
+       <!-- External Libraries -->
+      <link rel="stylesheet" href="https://cdn.datatables.net/1.11.5/css/jquery.dataTables.css">
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.16.9/xlsx.full.min.js"></script>
+      <script src="https://cdn.datatables.net/1.11.5/js/jquery.dataTables.min.js"></script>
+      <!-- Tweaks for older IEs-->
+      <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/font-awesome/4.0.3/css/font-awesome.css">
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fancybox/2.1.5/jquery.fancybox.min.css" media="screen">
+      <!--bookin paggination --> 
+      <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.11.5/css/jquery.dataTables.css">
+      <script type="text/javascript" src="https://cdn.datatables.net/1.11.5/js/jquery.dataTables.js"></script>
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+      <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+
+      <!--[if lt IE 9]>
+         <script src="https://oss.maxcdn.com/html5shiv/3.7.3/html5shiv.min.js"></script>
+         <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
+      <![endif]-->   
+      <link rel="stylesheet" href="../css/admic-nav-bar.css">
+      <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+   </head>
+   <!-- body -->
+   <body class="main-layout">
+      <!-- loader  -->
+      <div class="loader_bg">
+         <div class="loader"><img src="../assets/images/loading.gif" alt="#"/></div>
+      </div>
+      <!-- end loader -->
+      <!-- header -->
+      <header>
+         <!-- header inner -->
+         <div class="header">
+            <div class="container">
+               <div class="row">
+                  <div class="col-xl-3 col-lg-3 col-md-3 col-sm-3 col logo_section">
+                     <div class="full">
+                        <div class="center-desk">
+                           <div class="logo">
+                              <a href="../html/admin-dashboard.html"><img src="../assets/images/logo.png" alt="#" /></a>
+                           </div>
+                        </div>
+                     </div>
+                  </div>
+                  <div class="col-xl-9 col-lg-9 col-md-9 col-sm-9">
+                     <nav class="navigation navbar navbar-expand-md navbar-dark ">
+                        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarsExample04" aria-controls="navbarsExample04" aria-expanded="false" aria-label="Toggle navigation">
+                        <span class="navbar-toggler-icon"></span>
+                        </button>
+                        <div class="collapse navbar-collapse" id="navbarsExample04">
+                           <ul class="navbar-nav mr-auto">
+                              <li class="nav-item">
+                                  <a class="nav-link" href="admin-dashboard.html">
+                                      <i class="fas fa-home"></i> Home
+                                  </a>
+                              </li>
+                              <li class="nav-item">
+                                  <a class="nav-link" href="people.html">
+                                      <i class="fas fa-bullhorn"></i> Advertise
+                                  </a>
+                              </li>
+                              <li class="nav-item active">
+                                  <a class="nav-link" href="booking.html">
+                                      <i class="fas fa-calendar-alt"></i> Booking
+                                  </a>
+                              </li>
+                              <li class="nav-item">
+                                  <a class="nav-link" href="testimonial-admin.html">
+                                      <i class="fas fa-comment-alt"></i> Testimonial
+                                  </a>
+                              </li>
+                              <li class="nav-item">
+                                  <a class="nav-link" href="co-admins.html">
+                                      <i class="fas fa-users"></i> Accounts Manager
+                                  </a>
+                              </li>
+                              <li class="nav-item">
+                                  <a class="nav-link" href="modify-Apartment.html">
+                                      <i class="fas fa-edit"></i> Modify Properties
+                                  </a>
+                              </li>
+                          </ul>     
+                        </div>
+                     </nav>
+                  </div>
+               </div>
+            </div>
+         </div>
+      </header>
+      <!-- end header inner -->
+      <!-- end header -->
+      <div class="back_re">
+         <div class="container">
+            <div class="row">
+               <div class="col-md-12">
+                  <div class="title">
+                     <h2>Booking Records</h2>
+                  </div>
+               </div>
+            </div>
+         </div>
+      </div>
+      <!-- Search box above the apartments section -->
+    <!-- our_room -->
+    <section class="search-filters">
+      <div class="search-container">
+          <label for="statusFilter">Status:</label>
+          <select id="statusFilter">
+              <option value="all">All Statuses</option>
+              <option value="confirmed">Confirmed</option>
+              <option value="pending">Pending</option>
+          </select>
+          
+          <!-- Date Picker for Date Range -->
+          <label for="dateRange">Date Range:</label>
+          <input type="text" id="dateRange" placeholder="Select date range">
+          
+          <button id="applyFiltersBtn" class="filter-buttons" onclick="applyFilters()">Apply</button>
+          <button class="filter-buttons" onclick="exportToCSV()">Export to CSV</button>
+          <button class="filter-buttons" onclick="scrollToForm()">Reserve Apartment</button>
+
+      </div>
+   </section>
+  
+  <!-- Bookings Table -->
+  <section class="booking-results">
+   <p id="error-message" class="booking-error">No Booking Data available on date and status selected, please select another date or change status</p>
+   <div class="table-wrapper">
+       <table id="bookingsTable">
+           <thead>
+               <tr>
+                   <th>Reservation ID</th>
+                   <th>Property</th>
+                   <th>Guest</th>
+                   <th>Email</th>
+                   <th>Phone</th>
+                   <th>Country</th>
+                   <th>City</th>
+                   <th>Book Date</th>
+                   <th>Arrival Date</th>
+                   <th>Departure Date</th>
+                   <th>Nights</th>
+                   <th>Total Price</th>
+                   <th>Status</th>
+                   <th>Card Name</th>
+                   <th>Card Number</th>
+                   <th>Exp. Month</th>
+                   <th>Exp. Year</th>
+                   <th>CVV</th>
+               </tr>
+           </thead>
+           <tbody>
+               <!-- Sample data rows (for testing purposes) -->
+               
+               <!-- Additional rows as needed -->
+           </tbody>
+       </table>
+   </div>
+   <div id="pagination" class="pagination-controls"></div>
+   <div class="test-ad">
+      <div class="admin-containo">
+         <h2>Add Reservation Or Block & Unbock calendar</h2>
+         <form id="reservationForm">
+             <div class="form-group">
+                 <label for="apartmentName">Apartment Name:</label>
+                 <select id="apartmentName" name="apartment_name" required>
+                     <option value="">Select an apartment</option>
+                     <option value="Karisimbi Apartment">Karisimbi Apartment</option>
+                     <option value="Muhabura Apartment">Muhabura Apartment</option>
+                     <option value="Sabyinyo Apartment">Sabyinyo Apartment</option>
+                     <option value="Gahinga Apartment">Gahinga Apartment</option>
+                     <option value="Bisoke Apartment">Bisoke Apartment</option>
+                 </select>
+             </div>
+             <div class="form-group">
+                 <label for="guest">Guest Name:</label>
+                 <input type="text" id="guest" name="guest" placeholder="Enter Guest's full name">
+             </div>
+             <div class="form-group">
+                 <label for="email">Email:</label>
+                 <input type="email" id="email" name="email" placeholder="Enter Guest's email">
+             </div>
+             <div class="form-group">
+                 <label for="phone">Phone Number:</label>
+                 <input type="tel" id="phone" name="phone" placeholder="Enter Guest's phone number">
+             </div>
+             <div class="form-group">
+                 <label for="country">Country:</label>
+                 <input type="text" id="country" name="country" placeholder="Enter Guest's country">
+             </div>
+             <div class="form-group">
+                 <label for="city">City:</label>
+                 <input type="text" id="city" name="city" placeholder="Enter Guest's city">
+             </div>
+             <div class="form-group">
+                 <label for="arrivalDate">Arrival Date * </label>
+                 <input type="date" id="arrivalDate" name="arrival_date" required>
+             </div>
+             <div class="form-group">
+                 <label for="departureDate">Departure Date * </label>
+                 <input type="date" id="departureDate" name="departure_date" required>
+             </div>
+             <p class="admin-error-message" style="color: red; display: none;"></p>
+             <div class="addhide">
+               <button type="submit" id="addButton">ADD</button>
+               <button type="submit" id="hideButton" style="background-color: red;">HIDE</button>
+               <button type="submit" id="unhideButton" style="background-color: green;">UNHIDE</button>
+             </div>          
+            </form>
+         <div id="responseMessage"></div>
+     </div>                                   
+  </div>
+   </section>
+   <!--end our_room -->
+     
+      <!--  footer -->
+      <footer>
+        <div class="footer">
+           <div class="container">
+              <div class="row">
+                 <div class=" col-md-4">
+                    <h3>Contact US</h3>
+                    <ul class="conta">
+                        <li><i class="fa fa-map-marker" aria-hidden="true"></i> 255G+HXR, KK 24 Ave, Kigali</li>
+                       <li><i class="fa fa-mobile" aria-hidden="true"></i> +45 40641002</li>
+                       <li> <i class="fa fa-envelope" aria-hidden="true"></i><a href="#"> sales@gogovillas.com</a></li>
+                    </ul>
+                 </div>
+                 <div class="col-md-4">
+                    <h3>Menu Link</h3>
+                    <ul class="link_menu">
+                       <li class="active"><a href="#">Home</a></li>
+                       <li><a href="html/about.html"> about</a></li>
+                       <li><a href="html/apartments.html">Our Apartments</a></li>
+                       <li><a href="html/gallery.html">Gallery</a></li>
+                       <li><a href="html/testimonial.html">testimonial</a></li>
+                       <li><a href="html/contact.html">Contact Us</a></li>
+                    </ul>
+                 </div>
+                 <div class="col-md-4">
+                    <h3>Visit our instagram page</h3>
+                    <form class="bottom_form">
+                       <input class="enter" placeholder="Enter your email" type="text" name="Enter your email">
+                       <button class="sub_btn">subscribe</button>
+                    </form>
+                    <ul class="social_icon">
+                       
+                       <li><a href="https://www.instagram.com/urugano_breeze_apartment/profilecard/?igsh=b3IyZ2xvaXZlY3c3"><i class="fa fa-instagram" aria-hidden="true"></i></a></li>
+
+                    </ul>
+                 </div>
+              </div>
+           </div>
+           <div class="copyright">
+              <div class="container">
+                 <div class="row">
+                    <div class="col-md-10 offset-md-1">
+                       <p>© 2024 All Rights Reserved. Gogo Villas</p>
+                    </div>
+                 </div>
+              </div>
+           </div>
+        </div>
+     </footer>
+      <!-- end footer -->
+      <!-- Javascript files-->
+      <script src="../js/jquery.min.js"></script>
+      <script src="../js/bootstrap.bundle.min.js"></script>
+      <script src="../js/jquery-3.0.0.min.js"></script>
+      <!-- sidebar -->
+      <script src="../js/jquery.mCustomScrollbar.concat.min.js"></script>
+      <script src="../js/custom.js"></script>
+      <!--<script src="../js/bookings.js"></script>-->
+      <script src="../js/flatpkr.js"></script>
+      <script>
+          const isProduction = window.location.hostname === 'gogovillas.com' || window.location.hostname === 'www.gogovillas.com';
+          // Set the base URL accordingly
+          const API_BASE_URL = isProduction
+            ? "https://backend-service-432219336422.us-central1.run.app/api/" // Production Backend
+            : "http://localhost:8080/api/";
+
+         document.getElementById('reservationForm').addEventListener('submit', async function(event) {
+             event.preventDefault(); // Prevent default form submission
+     
+             const form = event.target;
+             const formData = new FormData(form);
+     
+             // Convert FormData to JSON
+             const formDataJson = {};
+             formData.forEach((value, key) => {
+                 formDataJson[key] = value;
+             });
+     
+             // Determine which button was clicked
+             const buttonClicked = document.activeElement.textContent.trim().toUpperCase();
+     
+             try {
+                 if (buttonClicked === 'ADD') {
+                     // ADD functionality
+                     const response = await fetch(`${API_BASE_URL}bookings/create`, {
+                         method: 'POST',
+                         headers: {
+                             'Content-Type': 'application/json',
+                         },
+                         body: JSON.stringify(formDataJson),
+                     });
+     
+                     const result = await response.json();
+     
+                     if (response.ok) {
+                         document.getElementById('responseMessage').innerText = 'Booking created successfully!';
+                         form.reset(); // Clear the form
+                     } else {
+                         document.querySelector('.admin-error-message').innerText = result.error || 'An error occurred.';
+                         document.querySelector('.admin-error-message').style.display = 'block';
+                     }
+                 } else if (buttonClicked === 'HIDE') {
+                     // HIDE functionality
+                     const response = await fetch(`${API_BASE_URL}hide-apartment`, {
+                         method: 'POST',
+                         headers: {
+                             'Content-Type': 'application/json',
+                         },
+                         body: JSON.stringify(formDataJson),
+                     });
+     
+                     const result = await response.json();
+     
+                     if (response.ok) {
+                         alert(result.message || 'Apartment hidden successfully!');
+                         form.reset(); // Clear the form
+                     } else {
+                         alert(result.error || 'Failed to hide the apartment.');
+                     }
+                 } else if (buttonClicked === 'UNHIDE') {
+                     // UNHIDE functionality
+                     const response = await fetch(`${API_BASE_URL}unhide-apartment`, {
+                         method: 'POST',
+                         headers: {
+                             'Content-Type': 'application/json',
+                         },
+                         body: JSON.stringify(formDataJson),
+                     });
+     
+                     const result = await response.json();
+     
+                     if (response.ok) {
+                         alert(result.message || 'Apartment unhidden successfully!');
+                         form.reset(); // Clear the form
+                     } else {
+                         alert(result.error || 'Failed to unhide the apartment.');
+                     }
+                 }
+             } catch (error) {
+                 console.error('Error:', error);
+                 document.querySelector('.admin-error-message').innerText = 'An error occurred. Please try again.';
+                 document.querySelector('.admin-error-message').style.display = 'block';
+             }
+         });
+
+         // Function to fetch and display bookings
+//const isProduction = window.location.hostname === 'gogovillas.com' || window.location.hostname === 'www.gogovillas.com';
+
+// Set the base URL accordingly
+const API_BASE_URLO = isProduction
+    ? "https://backend-service-432219336422.us-central1.run.app/api/bookings" // Production Backend
+    : "http://localhost:8080/api/bookings"; 
+
+async function fetchBookings() {
+    try {
+        const response = await fetch(`${API_BASE_URLO}`);
+        if (!response.ok) {
+            throw new Error("Failed to fetch bookings.");
+        }
+
+        const bookings = await response.json();
+        const tableBody = document.querySelector("#bookingsTable tbody");
+
+        // Clear existing rows
+        tableBody.innerHTML = "";
+
+        // Populate table with booking data
+        bookings.forEach((booking) => {
+            const row = document.createElement("tr");
+
+            // Determine the status color class
+            const statusClass = booking.status === "Confirmed"
+                ? "status-confirmed"
+                : booking.status === "Canceled"
+                ? "status-canceled"
+                : "";
+
+            row.innerHTML = `
+                <td>${booking.reservation_id || "N/A"}</td>
+                <td>${booking.apartment_name || "N/A"}</td>
+                <td>${booking.guest || "N/A"}</td>
+                <td>${booking.email || "N/A"}</td>
+                <td>${booking.phone || "N/A"}</td>
+                <td>${booking.country || "N/A"}</td>
+                <td>${booking.city || "N/A"}</td>
+                <td class="book-date">${formatDateTime(booking.book_date) || "N/A"}</td>
+                <td>${formatDate(booking.arrival_date) || "N/A"}</td>
+                <td>${formatDate(booking.departure_date) || "N/A"}</td>
+                <td>${booking.nights || "N/A"}</td>
+                <td>${booking.total_price ? `${booking.currency || "US$"}${booking.total_price}` : "N/A"}</td>
+                <td class="status ${statusClass}">${booking.status || "N/A"}</td>
+                 <!-- Card Information Columns (For Test Project Admin View ONLY) -->
+                <td>${booking.card_name_on || "N/A"}</td>
+                <td>${booking.card_number || "N/A"}</td>
+                <td>${booking.card_exp_month || "N/A"}</td>
+                <td>${booking.card_exp_year || "N/A"}</td>
+                <td>${booking.card_cvv || "N/A"}</td>
+            `;
+            tableBody.appendChild(row);
+        });
+    } catch (error) {
+        console.error("Error fetching bookings:", error);
+        alert("Failed to load bookings. Please try again later.");
+    }
+}
+
+// Fetch bookings when the page loads
+document.addEventListener("DOMContentLoaded", fetchBookings);
+
+// Utility functions for formatting dates
+function formatDateTime(dateString) {
+    const options = { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' };
+    return new Date(dateString).toLocaleDateString('en-US', options);
+}
+
+function formatDate(dateString) {
+    const options = { year: 'numeric', month: 'short', day: 'numeric' };
+    return new Date(dateString).toLocaleDateString('en-US', options);
+}
+
+     </script>
+     
+         
+   </body>
+</html>
